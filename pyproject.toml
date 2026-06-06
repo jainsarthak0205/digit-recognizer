@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digit-recognizer"
+version = "0.1.0"
+description = "A small PyTorch CNN trained on MNIST with a clean training script and image-based inference CLI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sarthak Jain" }]
+dependencies = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+digit-recognizer = "digit_recognizer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["digit_recognizer*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
